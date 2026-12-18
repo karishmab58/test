@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova - Creative Website</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b1020;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: rgba(15,20,40,0.8);
+    backdrop-filter: blur(15px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #a78bfa;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+nav ul a:hover {
+    color: #a78bfa;
+}
+
+#themeBtn {
+    background: #8b5cf6;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 20px 50px;
+    background:
+    radial-gradient(circle at 20% 30%, #512da8 0%, transparent 35%),
+    radial-gradient(circle at 80% 70%, #075985 0%, transparent 35%),
+    #0b1020;
+}
+
+.hero-content {
+    max-width: 800px;
+    animation: appear 1.5s ease;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 70px);
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(45deg, #7c3aed, #06b6d4);
+    padding: 14px 30px;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    transition: 0.4s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 25px #8b5cf6;
+}
+
+/* Floating circles */
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(139,92,246,0.25);
+    animation: float 6s infinite ease-in-out;
+}
+
+.circle.one {
+    width: 100px;
+    height: 100px;
+    top: 25%;
+    left: 8%;
+}
+
+.circle.two {
+    width: 60px;
+    height: 60px;
+    bottom: 15%;
+    right: 10%;
+    animation-delay: 2s;
+}
+
+/* Cards */
+.services {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 40px;
+    margin-bottom: 40px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 35px 25px;
+    border-radius: 20px;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    background: rgba(139,92,246,0.2);
+    box-shadow: 0 10px 35px rgba(139,92,246,0.2);
+}
+
+.card .icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: #c4b5fd;
+}
+
+.card p {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+/* About */
+.about {
+    text-align: center;
+    padding: 80px 10%;
+    background: #111a30;
+}
+
+.about h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #080c18;
+    color: #94a3b8;
+}
+
+/* Animations */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-30px);
+    }
+}
+
+/* Light mode */
+.light-mode {
+    background: #f1f5f9;
+    color: #172033;
+}
+
+.light-mode nav {
+    background: rgba(255,255,255,0.9);
+}
+
+.light-mode nav a {
+    color: #172033;
+}
+
+.light-mode .hero {
+    background: linear-gradient(135deg,#ddd6fe,#bae6fd);
+}
+
+.light-mode .hero p,
+.light-mode .card p,
+.light-mode .about p {
+    color: #334155;
+}
+
+.light-mode .card {
+    background: white;
+}
+
+.light-mode .about {
+    background: #e2e8f0;
+}
+
+.light-mode footer {
+    background: #cbd5e1;
+    color: #172033;
+}
+
+/* Responsive */
+@media(max-width:600px) {
+    nav {
+        padding: 15px 5%;
+    }
+
+    nav ul {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    #themeBtn {
+        padding: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">NOVA.</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+    </ul>
+
+    <button id="themeBtn" onclick="changeTheme()">☀️</button>
+</nav>
+
+<section class="hero" id="home">
+    <div class="circle one"></div>
+    <div class="circle two"></div>
+
+    <div class="hero-content">
+        <h1>Design Your <span>Future</span></h1>
+
+        <p>
+            Welcome to Nova! Explore creativity, innovation
+            and technology with a beautiful digital experience.
+        </p>
+
+        <a href="#services" class="btn">Explore More →</a>
+    </div>
+</section>
+
+<section class="services" id="services">
+    <h2>Our Services</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Web Design</h3>
+            <p>Create beautiful and modern websites with creative designs.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚀</div>
+            <h3>Development</h3>
+            <p>Build powerful and responsive digital applications.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎨</div>
+            <h3>Creative Ideas</h3>
+            <p>Transform your imagination into amazing experiences.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>About Nova</h2>
+    <p>
+        Nova is a creative digital platform that combines
+        technology, design and innovation to create
+        amazing online experiences.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 NOVA. All Rights Reserved.</p>
+    <p>Designed with ❤️ using HTML, CSS & JavaScript</p>
+</footer>
+
+<script>
+function changeTheme() {
+    document.body.classList.toggle("light-mode");
+
+    const btn = document.getElementById("themeBtn");
+
+    if(document.body.classList.contains("light-mode")) {
+        btn.innerHTML = "🌙";
+    } else {
+        btn.innerHTML = "☀️";
+    }
+}
+
+// Welcome animation
+window.onload = function() {
+    console.log("Welcome to Nova Website!");
+};
+
+// Button interaction
+document.querySelector(".btn").addEventListener("click", function() {
+    console.log("Exploring Nova!");
+});
+</script>
+
+</body>
+</html>
